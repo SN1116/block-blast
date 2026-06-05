@@ -8,13 +8,17 @@
         @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap');
 
         :root {
-            --bg-gradient-start: #fce4ec; /* Sweet cream strawberry */
-            --bg-gradient-end: #e8eaf6; /* Soft lavender lavender */
-            --board-bg: rgba(255, 255, 255, 0.45);
-            --grid-line: rgba(230, 220, 240, 0.6);
-            --grid-empty: rgba(255, 255, 255, 0.65);
+            /* Beautiful gradient: Soft lavender to milk tea beige */
+            --bg-gradient-start: #fce4ec; 
+            --bg-gradient-end: #e8eaf6; 
+            
+            /* Official Block Blast style deep-indigo board theme */
+            --board-bg: rgba(30, 27, 75, 0.85);
+            --grid-line: rgba(79, 70, 229, 0.3);
+            --grid-empty: rgba(15, 12, 51, 0.6);
+            
             --font-family: 'Fredoka', system-ui, -apple-system, sans-serif;
-            --text-color: #6d4c41; /* Soft chocolate */
+            --text-color: #4a3728; 
             --accent-pink: #ff80ab;
             --accent-blue: #80deea;
             --accent-purple: #b39ddb;
@@ -28,7 +32,7 @@
             -webkit-user-select: none;
             margin: 0;
             padding: 0;
-            touch-action: none; /* Disables double tap zoom and default gestures */
+            touch-action: none;
         }
 
         body {
@@ -41,47 +45,145 @@
             align-items: center;
             justify-content: space-between;
             overflow: hidden;
-            padding: 12px;
+            padding: 10px;
         }
 
-        /* Container keeping aspect and center */
+        /* Responsive Layout Container */
         #game-container {
             width: 100%;
-            max-width: 480px;
+            max-width: 440px;
             display: flex;
             flex-direction: column;
             align-items: center;
             height: 100vh;
             justify-content: space-between;
-            padding: 10px 0;
+            padding: 5px 0;
         }
 
-        /* Header UI */
+        /* Human Rival Panel Layout */
+        #rival-panel {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            border: 3px solid #fff;
+            border-radius: 20px;
+            padding: 10px 14px;
+            box-shadow: 0 6px 16px rgba(109, 76, 65, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            margin-bottom: 6px;
+        }
+
+        .rival-avatar-container {
+            position: relative;
+            font-size: 2.2rem;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fff;
+            border-radius: 50%;
+            border: 2px solid var(--accent-pink);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .rival-status-dot {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            background: #4caf50;
+        }
+
+        .rival-status-dot.sleeping {
+            background: #ffb300;
+            animation: bounce 0.6s infinite alternate;
+        }
+
+        .rival-info {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .rival-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .rival-name-lbl {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #d81b60;
+        }
+
+        .rival-score-lbl {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #7e57c2;
+        }
+
+        /* Dialogue Speech Bubble */
+        .rival-bubble {
+            background: #fff;
+            border: 2px solid rgba(230, 220, 240, 0.8);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            color: #5d4037;
+            max-width: 220px;
+            word-wrap: break-word;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            position: relative;
+        }
+
+        /* VS Tug-of-war Gauge */
+        .vs-bar-container {
+            width: 100%;
+            height: 10px;
+            background: #b39ddb; /* Rival color */
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid #fff;
+            margin-top: 4px;
+            position: relative;
+        }
+
+        #vs-gauge {
+            width: 50%;
+            height: 100%;
+            background: #ff80ab; /* Player color */
+            transition: width 0.4s ease;
+        }
+
+        /* Player Scoreboards */
         header {
             width: 100%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0 16px;
-            margin-bottom: 5px;
-        }
-
-        .title-area {
-            display: flex;
-            flex-direction: column;
+            padding: 0 8px;
+            margin-bottom: 6px;
         }
 
         h1 {
-            font-size: 1.8rem;
+            font-size: 1.5rem;
             font-weight: 700;
             color: #d81b60;
-            text-shadow: 2px 2px 0px #fff, 3px 3px 0px rgba(0,0,0,0.05);
-            line-height: 1.1;
+            text-shadow: 1.5px 1.5px 0px #fff;
+            line-height: 1;
         }
 
         .sub {
-            font-size: 0.75rem;
-            letter-spacing: 1px;
+            font-size: 0.68rem;
+            letter-spacing: 0.5px;
             text-transform: uppercase;
             font-weight: 600;
             color: #8d6e63;
@@ -89,42 +191,42 @@
 
         .score-box-container {
             display: flex;
-            gap: 8px;
+            gap: 6px;
         }
 
         .score-box {
-            background: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.75);
             border: 2px solid rgba(255, 255, 255, 0.9);
-            padding: 4px 12px;
-            border-radius: 16px;
+            padding: 3px 10px;
+            border-radius: 14px;
             text-align: center;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.04);
-            min-width: 75px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.03);
+            min-width: 70px;
         }
 
         .score-label {
-            font-size: 0.65rem;
+            font-size: 0.6rem;
             text-transform: uppercase;
             font-weight: 600;
             color: #8d6e63;
         }
 
         .score-val {
-            font-size: 1.2rem;
+            font-size: 1.05rem;
             font-weight: 700;
             color: #d81b60;
         }
 
-        /* Play Area styling holding Board & Dragging layer */
+        /* Play Area Container */
         #play-area {
             position: relative;
             width: 100%;
-            aspect-ratio: 1; /* Keep perfect square aspect */
-            max-height: 380px;
+            aspect-ratio: 1;
+            max-height: 340px;
             background: var(--board-bg);
-            border-radius: 24px;
+            border-radius: 20px;
             border: 4px solid #fff;
-            box-shadow: 0 12px 30px rgba(109, 76, 65, 0.1), inset 0 4px 10px rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 24px rgba(109, 76, 65, 0.15), inset 0 4px 8px rgba(255, 255, 255, 0.1);
             overflow: visible;
         }
 
@@ -132,22 +234,22 @@
             display: block;
             width: 100%;
             height: 100%;
-            border-radius: 20px;
+            border-radius: 16px;
         }
 
-        /* Handlers for the holding blocks below */
+        /* Block Choices Shelf */
         #block-choices-container {
             width: 100%;
-            height: 130px;
-            background: rgba(255, 255, 255, 0.4);
-            border-radius: 24px;
+            height: 110px;
+            background: rgba(255, 255, 255, 0.45);
+            border-radius: 20px;
             border: 3px solid rgba(255, 255, 255, 0.8);
             display: flex;
             justify-content: space-evenly;
             align-items: center;
-            box-shadow: 0 8px 20px rgba(109, 76, 65, 0.05);
-            padding: 5px;
-            margin-top: 10px;
+            box-shadow: 0 6px 16px rgba(109, 76, 65, 0.04);
+            padding: 4px;
+            margin-top: 8px;
         }
 
         .choice-slot {
@@ -164,19 +266,19 @@
             cursor: grabbing;
         }
 
-        /* Sound / Help Toolbar */
+        /* Toolbar Controls */
         #toolbar {
             display: flex;
-            gap: 12px;
-            margin-top: 5px;
+            gap: 10px;
+            margin-top: 6px;
         }
 
         .tool-btn {
             background: rgba(255, 255, 255, 0.85);
             border: 2px solid #fff;
             border-radius: 50%;
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -196,15 +298,15 @@
             transform: scale(0.95);
         }
 
-        /* Modals & Popups (Kawaii styled) */
+        /* Overlay Modals */
         .overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(109, 76, 65, 0.4);
-            backdrop-filter: blur(6px);
+            background: rgba(109, 76, 65, 0.45);
+            backdrop-filter: blur(5px);
             z-index: 1000;
             display: flex;
             justify-content: center;
@@ -221,13 +323,13 @@
 
         .popup-card {
             background: #fff;
-            border-radius: 32px;
-            border: 6px solid var(--accent-pink);
-            padding: 30px;
+            border-radius: 28px;
+            border: 5px solid var(--accent-pink);
+            padding: 24px;
             width: 90%;
-            max-width: 380px;
+            max-width: 360px;
             text-align: center;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.15), inset 0 4px 0 rgba(255,255,255,0.8);
+            box-shadow: 0 12px 36px rgba(0,0,0,0.15);
             transform: scale(0.85);
             transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
@@ -237,49 +339,30 @@
         }
 
         .popup-title {
-            font-size: 2.2rem;
+            font-size: 1.8rem;
             color: #d81b60;
-            margin-bottom: 12px;
-            text-shadow: 1px 1px 0px #ffe0b2;
-        }
-
-        .popup-score-lbl {
-            font-size: 1rem;
-            color: #8d6e63;
-            margin-bottom: 4px;
+            margin-bottom: 10px;
         }
 
         .popup-score-num {
-            font-size: 3rem;
+            font-size: 2.6rem;
             font-weight: 800;
             color: #ff80ab;
-            margin-bottom: 20px;
-            text-shadow: 2px 2px 0px rgba(0,0,0,0.05);
-        }
-
-        .popup-score-num.new-high::after {
-            content: " ✨NEW BEST!✨";
-            display: block;
-            font-size: 1rem;
-            color: #ffb300;
-            font-weight: 700;
-            margin-top: 5px;
-            animation: bounce 0.8s infinite alternate;
+            margin-bottom: 16px;
         }
 
         .btn-action {
             background: linear-gradient(135deg, #ff80ab, #ff4081);
             color: white;
             border: none;
-            border-radius: 20px;
-            padding: 12px 30px;
+            border-radius: 18px;
+            padding: 10px 24px;
             font-family: var(--font-family);
             font-weight: 700;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             cursor: pointer;
-            box-shadow: 0 6px 12px rgba(255, 64, 129, 0.3), inset 0 2px 0 rgba(255,255,255,0.4);
-            transition: transform 0.1s, box-shadow 0.1s;
-            outline: none;
+            box-shadow: 0 5px 10px rgba(255, 64, 129, 0.25);
+            transition: transform 0.1s;
         }
 
         .btn-action:hover {
@@ -290,12 +373,41 @@
             transform: scale(0.95);
         }
 
-        .btn-secondary {
-            background: linear-gradient(135deg, #b39ddb, #9575cd);
-            box-shadow: 0 6px 12px rgba(149, 117, 205, 0.3);
+        /* Rival Selection List */
+        .rival-selection-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 240px;
+            overflow-y: auto;
+            margin: 14px 0;
+            padding-right: 4px;
         }
 
-        /* Floating Combo text overlay directly on canvas wrapper */
+        .rival-selection-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #fcf8f8;
+            border: 2px solid #f1e4e4;
+            border-radius: 16px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+            text-align: left;
+        }
+
+        .rival-selection-row:hover {
+            background: #fff0f4;
+            border-color: var(--accent-pink);
+        }
+
+        .rival-selection-row.selected {
+            background: #ffe3ec;
+            border-color: #ff4081;
+        }
+
+        /* Animated Combo Badge */
         #combo-badge {
             position: absolute;
             top: 40%;
@@ -303,12 +415,12 @@
             transform: translate(-50%, -50%) scale(0);
             background: linear-gradient(135deg, #ffe082, #ffb300);
             color: #5d4037;
-            padding: 8px 18px;
-            border-radius: 20px;
+            padding: 6px 14px;
+            border-radius: 18px;
             font-weight: 800;
-            font-size: 1.4rem;
+            font-size: 1.25rem;
             border: 3px solid #fff;
-            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
             z-index: 100;
             pointer-events: none;
             transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -328,23 +440,32 @@
 
         @keyframes bounce {
             from { transform: translateY(0); }
-            to { transform: translateY(-5px); }
-        }
-
-        /* Tiny floating message */
-        #tip-bar {
-            font-size: 0.8rem;
-            color: #8d6e63;
-            text-align: center;
-            margin-top: 5px;
-            opacity: 0.8;
+            to { transform: translateY(-3px); }
         }
     </style>
 </head>
 <body>
 
     <div id="game-container">
-        <!-- Header HUD -->
+        <!-- Rival Battle Banner -->
+        <div id="rival-panel">
+            <div class="rival-avatar-container">
+                <span id="rival-avatar">👧</span>
+                <div class="rival-status-dot" id="rival-dot"></div>
+            </div>
+            <div class="rival-info">
+                <div class="rival-meta">
+                    <span class="rival-name-lbl" id="rival-name">ここな</span>
+                    <span class="rival-score-lbl" id="rival-score">0</span>
+                </div>
+                <div class="rival-bubble" id="rival-quote">いっしょに遊ぼう！🧁</div>
+                <div class="vs-bar-container">
+                    <div id="vs-gauge"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HUD Scores -->
         <header>
             <div class="title-area">
                 <h1>Block Blast!</h1>
@@ -364,14 +485,11 @@
 
         <!-- Main Board canvas -->
         <div id="play-area">
-            <div id="combo-badge">Combo x2!</div>
+            <div id="combo-badge">Combo x1! 🔥</div>
             <canvas id="board-canvas"></canvas>
         </div>
 
-        <!-- Tip -->
-        <div id="tip-bar">Drag & drop puzzle blocks to clear full lines! 🍓</div>
-
-        <!-- Lower Panel with 3 upcoming pieces -->
+        <!-- Lower Block Shelf Slots -->
         <div id="block-choices-container">
             <div class="choice-slot" id="slot-0"></div>
             <div class="choice-slot" id="slot-1"></div>
@@ -380,10 +498,11 @@
 
         <!-- Action Toolbar -->
         <div id="toolbar">
-            <div class="tool-btn" id="btn-sound" title="Toggle Sound Effects">🔊</div>
+            <div class="tool-btn" id="btn-sound" title="Toggle Sound">🔊</div>
+            <div class="tool-btn" id="btn-rival" title="Select Rival">👥</div>
+            <div class="tool-btn" id="btn-reroll" title="Reroll blocks (Dice)">🎲</div>
+            <div class="tool-btn" id="btn-bomb" title="Clean board (Bomb)">💣</div>
             <div class="tool-btn" id="btn-rules" title="How to Play">❓</div>
-            <div class="tool-btn" id="btn-reroll" title="Shuffle Blocks">🎲</div>
-            <div class="tool-btn" id="btn-bomb" title="Clear All Blocks!">💣</div>
             <div class="tool-btn" id="btn-restart" title="Reset Game">🔄</div>
         </div>
     </div>
@@ -392,43 +511,74 @@
     <div class="overlay" id="gameover-overlay">
         <div class="popup-card">
             <div class="popup-title">Game Over! 💔</div>
-            <div class="popup-score-lbl">You scored</div>
+            <div style="font-size: 1rem; color: #8d6e63; margin-bottom: 4px;">You scored</div>
             <div id="gameover-score" class="popup-score-num">0</div>
+            <div id="gameover-vs-result" style="font-weight:700; margin-bottom:15px; color:#d81b60;"></div>
             <button class="btn-action" id="btn-play-again">Play Again 💖</button>
         </div>
     </div>
 
-    <!-- Help / Guide Popup -->
+    <!-- Help Popup -->
     <div class="overlay" id="help-overlay">
         <div class="popup-card">
             <div class="popup-title">How To Play ✨</div>
-            <div style="text-align: left; font-size: 0.95rem; line-height: 1.5; color: #5d4037; margin-bottom: 20px;">
+            <div style="text-align: left; font-size: 0.85rem; line-height: 1.5; color: #5d4037; margin-bottom: 16px;">
                 <p>🌸 Drag blocks from the shelf below onto the board.</p>
                 <p>🌸 Fill entire horizontal rows or vertical columns to blast them!</p>
-                <p>🌸 Clearing multiple lines at once scores high <b>Combo Multipliers</b>!</p>
-                <p>🌸 The game is over when you run out of spaces to fit any remaining blocks.</p>
+                <p>🌸 **Combo System**: Clear a line at least once with the 3 blocks in your hand to continue your Combo and get massive multipliers!</p>
+                <p>🌸 Use 🎲 to shuffle blocks or 💣 to blow up the board in tight spots.</p>
             </div>
             <button class="btn-action" id="btn-close-help">Got it! 🧁</button>
         </div>
     </div>
 
-    <!-- Custom Confirm Reset Popup -->
-    <div class="overlay" id="confirm-overlay">
-        <div class="popup-card" style="border-color: var(--accent-purple);">
-            <div class="popup-title">Reset Game? 🧁</div>
-            <div style="font-size: 1rem; color: #5d4037; margin-bottom: 20px;">
-                Are you sure you want to restart and lose your current score? 🌸
-            </div>
-            <div style="display: flex; gap: 12px; justify-content: center;">
-                <button class="btn-action" id="btn-confirm-yes" style="background: linear-gradient(135deg, #a5d6a7, #4caf50); box-shadow: 0 6px 12px rgba(76, 175, 80, 0.3);">Yes 💖</button>
-                <button class="btn-action btn-secondary" id="btn-confirm-no">No 🐾</button>
+    <!-- Custom Reset Confirmation Popup -->
+    <div class="overlay" id="reset-confirm-overlay">
+        <div class="popup-card">
+            <div class="popup-title">Reset? 🧁</div>
+            <div style="font-size: 1rem; color: #8d6e63; margin-bottom: 20px;">Are you sure you want to clear your current progress?</div>
+            <div style="display:flex; gap:10px; justify-content:center;">
+                <button class="btn-action" id="btn-reset-yes" style="background: #a5d6a7;">Yes! 🌸</button>
+                <button class="btn-action" id="btn-reset-no" style="background: #e0e0e0; color:#5d4037;">No</button>
             </div>
         </div>
     </div>
 
-    <!-- Web Audio & Synthesizer Helper -->
+    <!-- Custom Reroll Confirmation Popup -->
+    <div class="overlay" id="reroll-confirm-overlay">
+        <div class="popup-card">
+            <div class="popup-title">Reroll Blocks? 🎲</div>
+            <div style="font-size: 1rem; color: #8d6e63; margin-bottom: 20px;">Exchange your hand for 3 brand new random blocks?</div>
+            <div style="display:flex; gap:10px; justify-content:center;">
+                <button class="btn-action" id="btn-reroll-yes" style="background: #ffe082; color:#5d4037;">Reroll! ✨</button>
+                <button class="btn-action" id="btn-reroll-no" style="background: #e0e0e0; color:#5d4037;">No</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Bomb Confirmation Popup -->
+    <div class="overlay" id="bomb-confirm-overlay">
+        <div class="popup-card">
+            <div class="popup-title">Use Bomb? 💣</div>
+            <div style="font-size: 1rem; color: #8d6e63; margin-bottom: 20px;">Blast all blocks currently on the board and clean it completely?</div>
+            <div style="display:flex; gap:10px; justify-content:center;">
+                <button class="btn-action" id="btn-bomb-yes" style="background: #ff80ab;">BLAST IT! 🔥</button>
+                <button class="btn-action" id="btn-bomb-no" style="background: #e0e0e0; color:#5d4037;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rival Selection Popup -->
+    <div class="overlay" id="rival-overlay">
+        <div class="popup-card">
+            <div class="popup-title">Choose Rival 👥</div>
+            <div class="rival-selection-list" id="rival-selection-container"></div>
+            <button class="btn-action" id="btn-close-rival">Close 🎀</button>
+        </div>
+    </div>
+
+    <!-- Sound Synthesizer System (Web Audio API) -->
     <script>
-        // Soft synth sound effects using Web Audio API (No outside assets needed!)
         class SoundEngine {
             constructor() {
                 this.enabled = true;
@@ -441,57 +591,41 @@
                 }
             }
 
-            playPop() {
+            // High-precision Double "Poko-poko" sound for block placement
+            playPlace() {
                 if (!this.enabled) return;
                 this.init();
                 const now = this.ctx.currentTime;
                 
-                // Fast pop sweep sound
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-                
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(150, now);
-                osc.frequency.exponentialRampToValueAtTime(700, now + 0.12);
-                
-                gain.gain.setValueAtTime(0.2, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
-                
-                osc.connect(gain);
-                gain.connect(this.ctx.destination);
-                
-                osc.start(now);
-                osc.stop(now + 0.12);
+                // First Pop (High Pitch)
+                const osc1 = this.ctx.createOscillator();
+                const gain1 = this.ctx.createGain();
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(600, now);
+                osc1.frequency.exponentialRampToValueAtTime(150, now + 0.08);
+                gain1.gain.setValueAtTime(0.15, now);
+                gain1.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+                osc1.connect(gain1);
+                gain1.connect(this.ctx.destination);
+                osc1.start(now);
+                osc1.stop(now + 0.08);
+
+                // Second Pop (Slight Delay, Lower Pitch) -> "PO-CO!"
+                const delay = 0.06;
+                const osc2 = this.ctx.createOscillator();
+                const gain2 = this.ctx.createGain();
+                osc2.type = 'sine';
+                osc2.frequency.setValueAtTime(350, now + delay);
+                osc2.frequency.exponentialRampToValueAtTime(100, now + delay + 0.08);
+                gain2.gain.setValueAtTime(0.15, now + delay);
+                gain2.gain.exponentialRampToValueAtTime(0.01, now + delay + 0.08);
+                osc2.connect(gain2);
+                gain2.connect(this.ctx.destination);
+                osc2.start(now + delay);
+                osc2.stop(now + delay + 0.08);
             }
 
-            playBlast() {
-                if (!this.enabled) return;
-                this.init();
-                const now = this.ctx.currentTime;
-                
-                // Cute sparkling synth sound
-                for (let i = 0; i < 3; i++) {
-                    const osc = this.ctx.createOscillator();
-                    const gain = this.ctx.createGain();
-                    
-                    osc.type = 'triangle';
-                    const delay = i * 0.06;
-                    const pitch = 500 + i * 200;
-                    
-                    osc.frequency.setValueAtTime(pitch, now + delay);
-                    osc.frequency.exponentialRampToValueAtTime(pitch + 300, now + delay + 0.15);
-                    
-                    gain.gain.setValueAtTime(0.15, now + delay);
-                    gain.gain.exponentialRampToValueAtTime(0.01, now + delay + 0.15);
-                    
-                    osc.connect(gain);
-                    gain.connect(this.ctx.destination);
-                    
-                    osc.start(now + delay);
-                    osc.stop(now + delay + 0.15);
-                }
-            }
-
+            // Grab sound
             playGrab() {
                 if (!this.enabled) return;
                 this.init();
@@ -499,14 +633,40 @@
                 const osc = this.ctx.createOscillator();
                 const gain = this.ctx.createGain();
                 osc.type = 'triangle';
-                osc.frequency.setValueAtTime(350, now);
-                osc.frequency.exponentialRampToValueAtTime(500, now + 0.08);
+                osc.frequency.setValueAtTime(450, now);
+                osc.frequency.exponentialRampToValueAtTime(150, now + 0.06);
                 gain.gain.setValueAtTime(0.1, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.06);
                 osc.connect(gain);
                 gain.connect(this.ctx.destination);
                 osc.start(now);
-                osc.stop(now + 0.08);
+                osc.stop(now + 0.06);
+            }
+
+            // Pop pop sounds consecutively cascading
+            playBlast() {
+                if (!this.enabled) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                
+                for (let i = 0; i < 5; i++) {
+                    const t = now + i * 0.05;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    
+                    osc.type = 'sine';
+                    const pitch = 400 + (i * 120);
+                    osc.frequency.setValueAtTime(pitch, t);
+                    osc.frequency.exponentialRampToValueAtTime(100, t + 0.12);
+                    
+                    gain.gain.setValueAtTime(0.12, t);
+                    gain.gain.exponentialRampToValueAtTime(0.005, t + 0.12);
+                    
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(t);
+                    osc.stop(t + 0.12);
+                }
             }
 
             playError() {
@@ -516,26 +676,9 @@
                 const osc = this.ctx.createOscillator();
                 const gain = this.ctx.createGain();
                 osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(200, now);
-                osc.frequency.setValueAtTime(140, now + 0.08);
-                gain.gain.setValueAtTime(0.15, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.16);
-                osc.connect(gain);
-                gain.connect(this.ctx.destination);
-                osc.start(now);
-                osc.stop(now + 0.16);
-            }
-
-            playShuffle() {
-                if (!this.enabled) return;
-                this.init();
-                const now = this.ctx.currentTime;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(400, now);
-                osc.frequency.exponentialRampToValueAtTime(800, now + 0.15);
-                gain.gain.setValueAtTime(0.15, now);
+                osc.frequency.setValueAtTime(180, now);
+                osc.frequency.setValueAtTime(120, now + 0.08);
+                gain.gain.setValueAtTime(0.12, now);
                 gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
                 osc.connect(gain);
                 gain.connect(this.ctx.destination);
@@ -547,18 +690,18 @@
                 if (!this.enabled) return;
                 this.init();
                 const now = this.ctx.currentTime;
-                const notes = [261.63, 329.63, 392.00, 523.25]; // C, E, G, C
+                const notes = [261.63, 329.63, 392.00, 523.25];
                 notes.forEach((freq, i) => {
                     const osc = this.ctx.createOscillator();
                     const gain = this.ctx.createGain();
                     osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(freq, now + i * 0.12);
-                    gain.gain.setValueAtTime(0.12, now + i * 0.12);
-                    gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.12 + 0.25);
+                    osc.frequency.setValueAtTime(freq, now + i * 0.1);
+                    gain.gain.setValueAtTime(0.1, now + i * 0.1);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.1 + 0.2);
                     osc.connect(gain);
                     gain.connect(this.ctx.destination);
-                    osc.start(now + i * 0.12);
-                    osc.stop(now + i * 0.12 + 0.25);
+                    osc.start(now + i * 0.1);
+                    osc.stop(now + i * 0.1 + 0.2);
                 });
             }
         }
@@ -566,251 +709,295 @@
         const sound = new SoundEngine();
     </script>
 
-    <!-- Main Game Logic and Visual Rendering -->
+    <!-- Canvas Engine & Match Logic -->
     <script>
-        // Polyfill for CanvasRenderingContext2D.prototype.roundRect to support all environments
-        if (!CanvasRenderingContext2D.prototype.roundRect) {
-            CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
-                if (typeof r === 'undefined') r = 0;
-                if (typeof r === 'number') {
-                    r = {tl: r, tr: r, br: r, bl: r};
-                } else {
-                    const defaultRadius = {tl: 0, tr: 0, br: 0, bl: 0};
-                    for (const side in defaultRadius) {
-                        r[side] = r[side] || defaultRadius[side];
-                    }
-                }
-                this.beginPath();
-                this.moveTo(x + r.tl, y);
-                this.lineTo(x + w - r.tr, y);
-                this.quadraticCurveTo(x + w, y, x + w, y + r.tr);
-                this.lineTo(x + w, y + h - r.br);
-                this.quadraticCurveTo(x + w, y + h, x + w - r.br, y + h);
-                this.lineTo(x + r.bl, y + h);
-                this.quadraticCurveTo(x, y + h, x, y + h - r.bl);
-                this.lineTo(x, y + r.tl);
-                this.quadraticCurveTo(x, y, x + r.tl, y);
-                this.closePath();
-                return this;
-            };
+        
+        // Defensive innerText/innerHTML setters
+        function safeSetText(id, value) {
+            const el = document.getElementById(id);
+            if (el) el.innerText = value;
         }
 
-        // Theme Colors configuration
+        // Human Rivals DB
+        const RIVALS = [
+            {
+                id: 'kokona',
+                name: 'ここな',
+                avatar: '👧',
+                difficulty: '★☆☆☆ (Easy)',
+                bio: 'パズルが大好きなおしゃれな女の子、ここな。のんびりプレイで、あなたのパズルをキラキラした目で見守っています。',
+                baseInterval: 4500,
+                scoreRange: [10, 20],
+                quotes: {
+                    start: "いっしょに遊ぼう！🧁",
+                    win: "わーい！リードしたよ！🎀",
+                    lose: "あれれっ、はやいなぁ！😲",
+                    combo: "すごーい！大爆発だね！✨",
+                    end: "楽しかったね！"
+                }
+            },
+            {
+                id: 'yu',
+                name: 'ゆう',
+                avatar: '👧',
+                difficulty: '★★☆☆ (Normal)',
+                bio: 'マイペースで食いしん坊な女の子、ゆう。時々おやつの時間に夢中になって手が止まっちゃいます。',
+                baseInterval: 3800,
+                scoreRange: [25, 45],
+                quotes: {
+                    start: "よろしくねぇ〜。🍩",
+                    win: "えへへ、ちょっと本気だよ！🍪",
+                    lose: "うぅ、お腹減っちゃったなぁ...🥞",
+                    combo: "おやつパワーだよ！すごいでしょ！⭐",
+                    end: "楽しかったね！"
+                }
+            },
+            {
+                id: 'martel',
+                name: 'マルテル',
+                avatar: '👩‍🎓',
+                difficulty: '★★★☆ (Hard)',
+                bio: 'パズル部のクールでおしゃれな先輩、マルテル。的確に組み立ててスピード感のあるパズルを展開します。',
+                baseInterval: 2800,
+                scoreRange: [40, 75],
+                quotes: {
+                    start: "パズルの基本を見せてあげる。",
+                    win: "フッ、これが熟練度の差だよ。🖋️",
+                    lose: "やるね...でも次は負けない。",
+                    combo: "綺麗なラインクリア！お見事！💮",
+                    end: "いい勝負だったよ、ありがとう。"
+                }
+            },
+            {
+                id: 'raika',
+                name: 'らいか',
+                avatar: '👨‍💻',
+                difficulty: '★★★★ (Expert)',
+                bio: '数々の大会を制覇してきた伝説のプロゲーマー、らいか。爆速のスピードと超大連鎖であなたを迎え撃ちます！',
+                baseInterval: 1800,
+                scoreRange: [60, 110],
+                quotes: {
+                    start: "本気の勝負をしよう。手加減なしだ！",
+                    win: "俺のスピードについてこれるか？⚡",
+                    lose: "クッ、そのブロックの置き方、見事だ...",
+                    combo: "完璧なプレイスタイルだ！鳥肌が立つ！🚀",
+                    end: "最高の熱いバトルだった！またな！"
+                }
+            }
+        ];
+
+        // Theme colors matching official Block Blast high-contrast neon vibe
         const THEMES = {
-            1: { main: '#ff80ab', dark: '#f50057', light: '#ffb3c6' }, // Strawberry Pink
-            2: { main: '#a5d6a7', dark: '#4caf50', light: '#c8e6c9' }, // Mint Green
-            3: { main: '#ffe082', dark: '#ffb300', light: '#fff9c4' }, // Lemon Yellow
-            4: { main: '#80deea', dark: '#00acc1', light: '#e0f7fa' }, // Sky Blue
-            5: { main: '#b39ddb', dark: '#5e35b1', light: '#d1c4e9' }, // Lavender Purple
-            6: { main: '#ffab91', dark: '#f4511e', light: '#ffccbc' }  // Peach Orange
+            1: { main: '#ff2d55', dark: '#b3002d', light: '#ff859d' }, // Neon Strawberry Pink
+            2: { main: '#4cd964', dark: '#1e8530', light: '#9bf2ab' }, // Neon Lime Green
+            3: { main: '#ffcc00', dark: '#b38600', light: '#ffe680' }, // Neon Lemon Yellow
+            4: { main: '#5ac8fa', dark: '#1181b3', light: '#b3e5fc' }, // Neon Electric Blue
+            5: { main: '#af52de', dark: '#602280', light: '#d9a6f2' }, // Neon Purple Jelly
+            6: { main: '#ff9500', dark: '#b36100', light: '#ffca80' }  // Neon Bright Orange
         };
 
-        // All 19 unique shape patterns (classic Tetris & special Block Blast combos)
         const PIECE_TEMPLATES = [
-            { shape: [[1]], theme: 1 }, // 1x1 dot
-            { shape: [[1, 1]], theme: 2 }, // 1x2 bar
+            { shape: [[1]], theme: 1 },
+            { shape: [[1, 1]], theme: 2 },
             { shape: [[1], [1]], theme: 2 },
-            { shape: [[1, 1, 1]], theme: 4 }, // 1x3 bar
+            { shape: [[1, 1, 1]], theme: 4 },
             { shape: [[1], [1], [1]], theme: 4 },
-            { shape: [[1, 1, 1, 1]], theme: 6 }, // 1x4 bar
+            { shape: [[1, 1, 1, 1]], theme: 6 },
             { shape: [[1], [1], [1], [1]], theme: 6 },
-            { shape: [[1, 1, 1, 1, 1]], theme: 5 }, // 1x5 bar
+            { shape: [[1, 1, 1, 1, 1]], theme: 5 },
             { shape: [[1], [1], [1], [1], [1]], theme: 5 },
-            { shape: [[1, 1], [1, 1]], theme: 3 }, // 2x2 Square
-            { shape: [[1, 1, 1], [1, 1, 1], [1, 1, 1]], theme: 1 }, // 3x3 Block
-            { shape: [[1, 0], [1, 1]], theme: 2 }, // Corner Small L
-            { shape: [[1, 1, 1], [0, 0, 1]], theme: 5 }, // L shape
+            { shape: [[1, 1], [1, 1]], theme: 3 },
+            { shape: [[1, 1, 1], [1, 1, 1], [1, 1, 1]], theme: 1 },
+            { shape: [[1, 0], [1, 1]], theme: 2 },
+            { shape: [[1, 1, 1], [0, 0, 1]], theme: 5 },
             { shape: [[1, 1, 1], [1, 0, 0]], theme: 5 },
             { shape: [[1, 0, 0], [1, 1, 1]], theme: 5 },
             { shape: [[0, 0, 1], [1, 1, 1]], theme: 5 },
-            { shape: [[1, 1], [0, 1], [0, 1]], theme: 6 }, // Long J
-            { shape: [[0, 1, 1], [1, 1, 0]], theme: 3 }, // Z shape
-            { shape: [[1, 1, 0], [0, 1, 1]], theme: 4 }  // S shape
+            { shape: [[1, 1], [0, 1], [0, 1]], theme: 6 },
+            { shape: [[0, 1, 1], [1, 1, 0]], theme: 3 },
+            { shape: [[1, 1, 0], [0, 1, 1]], theme: 4 }
         ];
 
-        // Core State
+        /* Core State */
         let score = 0;
         let highScore = parseInt(localStorage.getItem('kawaii_high_score') || '0');
         let board = Array(8).fill(null).map(() => Array(8).fill(0));
-        let shelf = [null, null, null]; // Holding up to 3 choices
+        let shelf = [null, null, null];
         let particles = [];
-        let consecutiveCombos = 0;
+        
+        // Official Block Blast Combo rules:
+        // You keep your combo as long as you clear at least one line with the 3 blocks in your current hand/round.
+        let comboCount = 0;
+        let clearedInCurrentRound = false;
 
-        // UI & Canvas setups
+        // Rival state
+        let activeRival = RIVALS[0];
+        let rivalScore = 0;
+        let rivalInterval = null;
+        let isRivalSleeping = false;
+
         const canvas = document.getElementById('board-canvas');
         const ctx = canvas.getContext('2d');
-        const scoreEl = document.getElementById('current-score');
-        const highEl = document.getElementById('high-score');
-        const overlayGameover = document.getElementById('gameover-overlay');
-        const overlayHelp = document.getElementById('help-overlay');
-        const overlayConfirm = document.getElementById('confirm-overlay');
-        const soundBtn = document.getElementById('btn-sound');
-        const rerollBtn = document.getElementById('btn-reroll');
-        const bombBtn = document.getElementById('btn-bomb');
         
         let dpr = window.devicePixelRatio || 1;
         let rectWidth = 0;
         let rectHeight = 0;
         let cellSize = 0;
-        let boardPadding = 14;
+        let boardPadding = 12;
 
-        // Sound Toggle
-        soundBtn.addEventListener('click', () => {
-            sound.enabled = !sound.enabled;
-            soundBtn.innerText = sound.enabled ? '🔊' : '🔇';
-        });
+        let activeDrag = null;
 
-        // Rules Modals
-        document.getElementById('btn-rules').addEventListener('click', () => {
-            overlayHelp.classList.add('active');
-        });
-        document.getElementById('btn-close-help').addEventListener('click', () => {
-            overlayHelp.classList.remove('active');
-        });
-
-        // Shuffle / Reroll event
-        rerollBtn.addEventListener('click', () => {
-            rerollShelf();
-        });
-
-        // Bomb Clear All Blocks event
-        bombBtn.addEventListener('click', () => {
-            let clearedSomething = false;
-            sound.playBlast();
-            
-            // Generate exploding particles for all blocks on the board and clear them
-            for (let r = 0; r < 8; r++) {
-                for (let c = 0; c < 8; c++) {
-                    const themeId = board[r][c];
-                    if (themeId !== 0) {
-                        const cx = boardPadding + c * cellSize + cellSize / 2;
-                        const cy = boardPadding + r * cellSize + cellSize / 2;
-                        spawnParticles(cx, cy, themeId);
-                        board[r][c] = 0;
-                        clearedSomething = true;
-                    }
-                }
-            }
-            
-            if (clearedSomething) {
-                score += 500; // Bonus score for dynamic cute cleanup!
-                updateScores();
-                
-                const comboBadge = document.getElementById('combo-badge');
-                comboBadge.innerText = `💖 Clean Blast! +500 💖`;
-                comboBadge.classList.remove('show');
-                void comboBadge.offsetWidth; // Trigger animation reflow
-                comboBadge.classList.add('show');
-            }
-        });
-
-        // Reset dialog handlers (Custom non-blocking alert/confirm)
-        document.getElementById('btn-restart').addEventListener('click', () => {
-            overlayConfirm.classList.add('active');
-        });
-        document.getElementById('btn-confirm-yes').addEventListener('click', () => {
-            overlayConfirm.classList.remove('active');
-            resetGame();
-        });
-        document.getElementById('btn-confirm-no').addEventListener('click', () => {
-            overlayConfirm.classList.remove('active');
-        });
-
-        // Drag action state
-        let activeDrag = null; 
-
-        class Particle {
-            constructor(x, y, color) {
-                this.x = x;
-                this.y = y;
-                this.color = color;
-                this.vx = (Math.random() - 0.5) * 8;
-                this.vy = (Math.random() - 0.5) * 8 - 4; // Blast upwards lightly
-                this.alpha = 1;
-                this.size = Math.random() * 8 + 4;
-                this.rotation = Math.random() * Math.PI * 2;
-                this.rotSpeed = (Math.random() - 0.5) * 0.2;
-            }
-
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-                this.vy += 0.15; // Slow fall-off gravity
-                this.alpha -= 0.035;
-                this.rotation += this.rotSpeed;
-                return this.alpha > 0;
-            }
-
-            draw(ctx) {
-                ctx.save();
-                ctx.globalAlpha = this.alpha;
-                ctx.translate(this.x, this.y);
-                ctx.rotate(this.rotation);
-                ctx.fillStyle = this.color;
-                
-                // Draw star-like shapes for Kawaii blast
-                ctx.beginPath();
-                for (let i = 0; i < 5; i++) {
-                    ctx.lineTo(0, -this.size);
-                    ctx.rotate(Math.PI / 5);
-                    ctx.lineTo(0, -this.size / 2);
-                    ctx.rotate(Math.PI / 5);
-                }
-                ctx.closePath();
-                ctx.fill();
-                ctx.restore();
-            }
+        // RoundRect polyfill
+        if (typeof CanvasRenderingContext2D.prototype.roundRect !== 'function') {
+            CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+                if (w < 2 * r) r = w / 2;
+                if (h < 2 * r) r = h / 2;
+                this.beginPath();
+                this.moveTo(x + r, y);
+                this.arcTo(x + w, y, x + w, y + h, r);
+                this.arcTo(x + w, y + h, x, y + h, r);
+                this.arcTo(x, y + h, x, y, r);
+                this.arcTo(x, y, x + w, y, r);
+                this.closePath();
+                return this;
+            };
         }
 
-        // Initialize display scores
-        scoreEl.innerText = score;
-        highEl.innerText = highScore;
+        /* Rival Controls */
+        function selectRival(id) {
+            const chosen = RIVALS.find(r => r.id === id) || RIVALS[0];
+            activeRival = chosen;
+            rivalScore = 0;
+            isRivalSleeping = false;
+            
+            safeSetText('rival-name', chosen.name);
+            safeSetText('rival-avatar', chosen.avatar);
+            safeSetText('rival-score', rivalScore);
+            safeSetText('rival-quote', chosen.quotes.start);
 
-        // Robust Resize Canvas nicely keeping aspect with fallbacks
+            const dot = document.getElementById('rival-dot');
+            if (dot) {
+                dot.className = "rival-status-dot";
+            }
+
+            updateVsGauge();
+            buildRivalList();
+            startRivalAI();
+        }
+
+        function buildRivalList() {
+            const container = document.getElementById('rival-selection-container');
+            if (!container) return;
+
+            container.innerHTML = '';
+            RIVALS.forEach(r => {
+                const isSelected = r.id === activeRival.id;
+                const card = document.createElement('div');
+                card.className = `rival-selection-row ${isSelected ? 'selected' : ''}`;
+                card.onclick = () => {
+                    selectRival(r.id);
+                    document.getElementById('rival-overlay').classList.remove('active');
+                };
+                card.innerHTML = `
+                    <div style="font-size: 2rem;">${r.avatar}</div>
+                    <div style="flex-grow:1;">
+                        <div style="font-weight:700; color:#d81b60;">${r.name}</div>
+                        <div style="font-size:0.75rem; color:#7e57c2; font-weight:600;">Diff: ${r.difficulty}</div>
+                        <div style="font-size:0.72rem; color:#8d6e63; line-height:1.2; margin-top:2px;">${r.bio}</div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function startRivalAI() {
+            if (rivalInterval) clearInterval(rivalInterval);
+            rivalInterval = setInterval(() => {
+                tickRival();
+            }, activeRival.baseInterval);
+        }
+
+        function tickRival() {
+            if (activeRival.id === 'yu') {
+                if (!isRivalSleeping && Math.random() < 0.25) {
+                    isRivalSleeping = true;
+                    safeSetText('rival-quote', "もぐもぐ...おやつの時間🍰");
+                    const dot = document.getElementById('rival-dot');
+                    if (dot) dot.className = "rival-status-dot sleeping";
+                    return;
+                } else if (isRivalSleeping) {
+                    isRivalSleeping = false;
+                    safeSetText('rival-quote', "ぷはぁ、おいしかったぁ！😋");
+                    const dot = document.getElementById('rival-dot');
+                    if (dot) dot.className = "rival-status-dot";
+                    return;
+                }
+            }
+
+            const min = activeRival.scoreRange[0];
+            const max = activeRival.scoreRange[1];
+            const add = Math.floor(Math.random() * (max - min + 1)) + min;
+            rivalScore += add;
+
+            safeSetText('rival-score', rivalScore);
+
+            let quote = activeRival.quotes.start;
+            if (score > rivalScore + 150) {
+                quote = activeRival.quotes.lose;
+            } else if (rivalScore > score + 150) {
+                quote = activeRival.quotes.win;
+            } else if (Math.random() < 0.35) {
+                quote = activeRival.quotes.combo;
+            }
+            safeSetText('rival-quote', quote);
+
+            updateVsGauge();
+        }
+
+        function updateVsGauge() {
+            const gauge = document.getElementById('vs-gauge');
+            if (!gauge) return;
+
+            const total = score + rivalScore;
+            if (total === 0) {
+                gauge.style.width = '50%';
+                return;
+            }
+            let pct = (score / total) * 100;
+            pct = Math.max(10, Math.min(90, pct));
+            gauge.style.width = `${pct}%`;
+        }
+
+        /* Canvas Draw Board and Jelly blocks */
         function resize() {
-            let clientWidth = canvas.parentNode ? canvas.parentNode.clientWidth : 0;
-            if (clientWidth <= 0) {
-                const rect = canvas.parentNode ? canvas.parentNode.getBoundingClientRect() : null;
-                clientWidth = rect ? rect.width : 0;
-            }
-            // Fallback if still zero (e.g. initial render in hidden container)
-            if (clientWidth <= 0) {
-                clientWidth = Math.min(window.innerWidth - 32, 380);
-            }
-            clientWidth = Math.min(clientWidth, 380);
-
+            const clientWidth = canvas.parentNode.clientWidth;
             canvas.width = clientWidth * dpr;
             canvas.height = clientWidth * dpr;
             ctx.scale(dpr, dpr);
             
             rectWidth = clientWidth;
             rectHeight = clientWidth;
-            
-            // 8 cells + gap spacing (each padding around)
             cellSize = (rectWidth - (boardPadding * 2)) / 8;
             
-            // Redraw immediately on resize trigger
             drawBoard();
             renderShelf();
         }
 
-        // Render functions
         function drawBoard() {
             ctx.clearRect(0, 0, rectWidth, rectHeight);
             
-            // Subtle Grid Board background
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+            // Official dark board backing
+            ctx.fillStyle = 'rgba(15, 12, 51, 0.45)';
             ctx.beginPath();
-            ctx.roundRect(boardPadding - 4, boardPadding - 4, rectWidth - (boardPadding * 2) + 8, rectHeight - (boardPadding * 2) + 8, 16);
+            ctx.roundRect(boardPadding - 4, boardPadding - 4, rectWidth - (boardPadding * 2) + 8, rectHeight - (boardPadding * 2) + 8, 14);
             ctx.fill();
 
-            // Render empty cells with soft shadow and roundness
+            // Render empty grid cells and placed neon blocks
             for (let r = 0; r < 8; r++) {
                 for (let c = 0; c < 8; c++) {
                     const cx = boardPadding + c * cellSize;
                     const cy = boardPadding + r * cellSize;
                     
-                    // Cute border inner grids
                     ctx.strokeStyle = 'var(--grid-line)';
                     ctx.lineWidth = 1.5;
                     ctx.strokeRect(cx + 1, cy + 1, cellSize - 2, cellSize - 2);
@@ -819,16 +1006,15 @@
                     if (val === 0) {
                         ctx.fillStyle = 'var(--grid-empty)';
                         ctx.beginPath();
-                        ctx.roundRect(cx + 3, cy + 3, cellSize - 6, cellSize - 6, 8);
+                        ctx.roundRect(cx + 3, cy + 3, cellSize - 6, cellSize - 6, 6);
                         ctx.fill();
                     } else {
-                        // Colored solid puff cells on board
                         drawCell(cx, cy, cellSize, val);
                     }
                 }
             }
 
-            // Draw shadow overlay if a piece is currently hovering
+            // Placement preview shadow (Ghost block)
             if (activeDrag && activeDrag.isValidPlacement) {
                 const hoverShape = activeDrag.piece.shape;
                 const baseR = activeDrag.gridR;
@@ -842,10 +1028,9 @@
                             if (gr >= 0 && gr < 8 && gc >= 0 && gc < 8) {
                                 const cx = boardPadding + gc * cellSize;
                                 const cy = boardPadding + gr * cellSize;
-                                // Semi-transparent preview of placement
-                                ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+                                ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
                                 ctx.beginPath();
-                                ctx.roundRect(cx + 3, cy + 3, cellSize - 6, cellSize - 6, 8);
+                                ctx.roundRect(cx + 3, cy + 3, cellSize - 6, cellSize - 6, 6);
                                 ctx.fill();
                             }
                         }
@@ -854,79 +1039,56 @@
             }
         }
 
-        // Draw a single sweet 3D block
+        // Draws beautiful glossy 3D gel gummy candy blocks
         function drawCell(x, y, size, themeId) {
             const theme = THEMES[themeId] || THEMES[1];
             
             ctx.save();
-            // Outer shadow / 3D base depth
+            // Deep 3D base bevel shadow
             ctx.fillStyle = theme.dark;
             ctx.beginPath();
-            ctx.roundRect(x + 2, y + 4, size - 4, size - 4, 8);
+            ctx.roundRect(x + 2, y + 4, size - 4, size - 4, 6);
             ctx.fill();
 
-            // Main Face
+            // Main puffy face
             ctx.fillStyle = theme.main;
             ctx.beginPath();
-            ctx.roundRect(x + 2, y + 2, size - 4, size - 6, 8);
+            ctx.roundRect(x + 2, y + 2, size - 4, size - 6, 6);
             ctx.fill();
 
-            // Inner gloss highlight for the bubble look
+            // Neon glow light highlights
             ctx.fillStyle = theme.light;
             ctx.beginPath();
-            ctx.roundRect(x + 5, y + 4, size - 10, (size - 10) * 0.4, 4);
+            ctx.roundRect(x + 4, y + 4, size - 8, (size - 8) * 0.4, 3);
             ctx.fill();
 
-            // Tiny glossy eyes/white dot (makes it incredibly kawaii!)
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+            // Adorable smiling eyes
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
             ctx.beginPath();
             ctx.arc(x + size * 0.35, y + size * 0.45, size * 0.08, 0, Math.PI*2);
             ctx.arc(x + size * 0.65, y + size * 0.45, size * 0.08, 0, Math.PI*2);
             ctx.fill();
-
             ctx.restore();
         }
 
-        // Initialize the board as completely empty so players start with a blank grid!
-        function spawnInitialBoardBlocks() {
-            board = Array(8).fill(null).map(() => Array(8).fill(0));
-            // No initial blocks are placed on the board now. Starts completely empty.
-        }
-
-        // Manual Shuffle/Reroll shelf pieces with effects
-        function rerollShelf() {
-            sound.playShuffle();
-            
-            // Spawn particles at the choices container area
-            const shelfRect = document.getElementById('block-choices-container').getBoundingClientRect();
-            const boardRect = canvas.getBoundingClientRect();
-            
-            // Generate 3 completely fresh pieces
-            for (let i = 0; i < 3; i++) {
-                const rand = PIECE_TEMPLATES[Math.floor(Math.random() * PIECE_TEMPLATES.length)];
-                shelf[i] = {
-                    shape: rand.shape.map(row => [...row]),
-                    theme: rand.theme
-                };
-                
-                // Fancy particles popping from shelf slots
-                const slot = document.getElementById(`slot-${i}`);
-                const slotRect = slot.getBoundingClientRect();
-                const sx = slotRect.left + slotRect.width / 2 - boardRect.left;
-                const sy = slotRect.top + slotRect.height / 2 - boardRect.top;
-                spawnParticles(sx, sy, rand.theme);
-            }
-            
-            renderShelf();
-            checkGameOver();
-        }
-
-        // Shelf UI Block Generation
+        /* Block Generation shelf controllers */
         function generateShelf() {
+            // First evaluate previous round's combo logic
+            // If the user placed all 3 blocks and cleared AT LEAST one line:
+            // Combo increases, else it resets.
+            const hasExistingBlocks = shelf.some(p => p !== null);
+            if (!hasExistingBlocks) {
+                if (clearedInCurrentRound) {
+                    comboCount++;
+                } else {
+                    comboCount = 0;
+                }
+                clearedInCurrentRound = false;
+            }
+
             for (let i = 0; i < 3; i++) {
                 if (shelf[i] === null) {
                     const rand = PIECE_TEMPLATES[Math.floor(Math.random() * PIECE_TEMPLATES.length)];
-                    // Return a clean deep copy
                     shelf[i] = {
                         shape: rand.shape.map(row => [...row]),
                         theme: rand.theme
@@ -937,57 +1099,50 @@
             checkGameOver();
         }
 
-        // Create individual canvases inside the html div slots for the shelf choices
         function renderShelf() {
             for (let i = 0; i < 3; i++) {
                 const slot = document.getElementById(`slot-${i}`);
-                slot.innerHTML = ''; // Clear previous
+                if (!slot) continue;
+                slot.innerHTML = '';
 
                 const piece = shelf[i];
-                if (!piece) continue; // Used block
+                if (!piece) continue;
 
-                // Create miniature canvas for shelf item
                 const miniCanv = document.createElement('canvas');
-                miniCanv.className = 'shelf-item-canvas';
-                miniCanv.style.width = '80px';
-                miniCanv.style.height = '80px';
-                
-                // Keep scaled crisp
-                miniCanv.width = 80 * dpr;
-                miniCanv.height = 80 * dpr;
+                miniCanv.style.width = '75px';
+                miniCanv.style.height = '75px';
+                miniCanv.width = 75 * dpr;
+                miniCanv.height = 75 * dpr;
                 
                 const mCtx = miniCanv.getContext('2d');
                 mCtx.scale(dpr, dpr);
-
                 slot.appendChild(miniCanv);
 
-                // Draw piece perfectly centered inside miniature slot
                 const rows = piece.shape.length;
                 const cols = piece.shape[0].length;
-                const miniCell = Math.min(60 / cols, 60 / rows);
+                const miniCell = Math.min(55 / cols, 55 / rows);
                 
-                const offsetX = (80 - (cols * miniCell)) / 2;
-                const offsetY = (80 - (rows * miniCell)) / 2;
+                const offsetX = (75 - (cols * miniCell)) / 2;
+                const offsetY = (75 - (rows * miniCell)) / 2;
 
                 for (let r = 0; r < rows; r++) {
                     for (let c = 0; c < cols; c++) {
                         if (piece.shape[r][c]) {
-                            // Scale drawing a cell inside mini canvas
                             const theme = THEMES[piece.theme];
                             mCtx.save();
                             mCtx.fillStyle = theme.dark;
                             mCtx.beginPath();
-                            mCtx.roundRect(offsetX + c * miniCell + 1, offsetY + r * miniCell + 2, miniCell - 2, miniCell - 2, 5);
+                            mCtx.roundRect(offsetX + c * miniCell + 1, offsetY + r * miniCell + 2, miniCell - 2, miniCell - 2, 4);
                             mCtx.fill();
 
                             mCtx.fillStyle = theme.main;
                             mCtx.beginPath();
-                            mCtx.roundRect(offsetX + c * miniCell + 1, offsetY + r * miniCell + 1, miniCell - 2, miniCell - 3, 5);
+                            mCtx.roundRect(offsetX + c * miniCell + 1, offsetY + r * miniCell + 1, miniCell - 2, miniCell - 3, 4);
                             mCtx.fill();
 
                             mCtx.fillStyle = theme.light;
                             mCtx.beginPath();
-                            mCtx.roundRect(offsetX + c * miniCell + 2, offsetY + r * miniCell + 2, miniCell - 4, (miniCell - 4) * 0.4, 2.5);
+                            mCtx.roundRect(offsetX + c * miniCell + 2, offsetY + r * miniCell + 2, miniCell - 4, (miniCell - 4) * 0.4, 2);
                             mCtx.fill();
                             mCtx.restore();
                         }
@@ -996,38 +1151,76 @@
             }
         }
 
-        // Always render and update to ensure layout matches instantly
+        /* Sparking particles engine */
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.vx = (Math.random() - 0.5) * 8;
+                this.vy = (Math.random() - 0.5) * 8 - 3;
+                this.alpha = 1;
+                this.size = Math.random() * 7 + 4;
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotSpeed = (Math.random() - 0.5) * 0.2;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.15;
+                this.alpha -= 0.03;
+                this.rotation += this.rotSpeed;
+                return this.alpha > 0;
+            }
+
+            draw(ctx) {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.fillStyle = this.color;
+                
+                ctx.beginPath();
+                for (let i = 0; i < 5; i++) {
+                    ctx.lineTo(0, -this.size);
+                    ctx.rotate(Math.PI / 5);
+                    ctx.lineTo(0, -this.size / 2);
+                    ctx.rotate(Math.PI / 5);
+                }
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
         function gameLoop() {
             drawBoard();
             
-            // Run and clean up active particle effects
             if (particles.length > 0) {
                 particles = particles.filter(p => {
-                    const keep = p.update();
+                    const alive = p.update();
                     p.draw(ctx);
-                    return keep;
+                    return alive;
                 });
             }
-            
-            // Render active dragging piece directly on top if active
-            if (activeDrag) {
-                const boardRect = canvas.getBoundingClientRect();
-                const px = activeDrag.screenX - boardRect.left;
-                const py = activeDrag.screenY - boardRect.top;
-                drawDraggingPiece(px, py);
-            }
-
             requestAnimationFrame(gameLoop);
         }
 
-        // Initialize drag coordinates & parameters
+        function spawnParticles(x, y, themeId) {
+            const theme = THEMES[themeId] || THEMES[1];
+            for (let i = 0; i < 6; i++) {
+                particles.push(new Particle(x, y, theme.main));
+            }
+        }
+
+        /* Drag Actions Mapping */
         function initDrag(index, screenX, screenY) {
             const piece = shelf[index];
             if (!piece) return;
 
             sound.playGrab();
 
-            // Set dragging dimensions to match board cells
             const rows = piece.shape.length;
             const cols = piece.shape[0].length;
 
@@ -1043,51 +1236,41 @@
                 isValidPlacement: false
             };
 
-            // Hide the original item visual from the shelf while dragging
-            document.getElementById(`slot-${index}`).style.opacity = '0.35';
+            const slot = document.getElementById(`slot-${index}`);
+            if (slot) slot.style.opacity = '0.3';
         }
 
-        // Realtime drag calculations
         function handleDragMove(screenX, screenY) {
             if (!activeDrag) return;
 
             activeDrag.screenX = screenX;
             activeDrag.screenY = screenY;
 
-            // Get play area bounding coordinates to translate board grid under cursor
             const boardRect = canvas.getBoundingClientRect();
             const pointerX = screenX - boardRect.left;
             const pointerY = screenY - boardRect.top;
 
-            // Project top-left corner of the piece, compensating offset to place center under finger/pointer
             const dragW = activeDrag.cols * cellSize;
             const dragH = activeDrag.rows * cellSize;
             const gridX = pointerX - (dragW / 2);
             const gridY = pointerY - (dragH / 2);
 
-            // Turn into grid position
             const col = Math.round((gridX - boardPadding) / cellSize);
             const row = Math.round((gridY - boardPadding) / cellSize);
 
             activeDrag.gridR = row;
             activeDrag.gridC = col;
-
-            // Check viability on board
             activeDrag.isValidPlacement = checkPlacement(row, col, activeDrag.piece.shape);
+            
+            drawDraggingPiece(pointerX, pointerY);
         }
 
-        // Draws the actual dragging blocks dynamically scaling up to board size
         function drawDraggingPiece(px, py) {
             if (!activeDrag) return;
-
             const piece = activeDrag.piece;
-            const dragW = activeDrag.cols * cellSize;
-            const dragH = activeDrag.rows * cellSize;
 
             ctx.save();
-            // Translate origin to draw centered directly on mouse pointer
-            ctx.translate(px - dragW / 2, py - dragH / 2);
-
+            ctx.translate(px - (activeDrag.cols * cellSize) / 2, py - (activeDrag.rows * cellSize) / 2);
             for (let r = 0; r < activeDrag.rows; r++) {
                 for (let c = 0; c < activeDrag.cols; c++) {
                     if (piece.shape[r][c]) {
@@ -1098,11 +1281,11 @@
             ctx.restore();
         }
 
-        // Place dragged block logic
         function endDrag() {
             if (!activeDrag) return;
 
-            document.getElementById(`slot-${activeDrag.index}`).style.opacity = '1';
+            const slot = document.getElementById(`slot-${activeDrag.index}`);
+            if (slot) slot.style.opacity = '1';
 
             if (activeDrag.isValidPlacement) {
                 const shape = activeDrag.piece.shape;
@@ -1110,7 +1293,6 @@
                 const bc = activeDrag.gridC;
                 const themeId = activeDrag.piece.theme;
 
-                // Stamp on board
                 for (let r = 0; r < shape.length; r++) {
                     for (let c = 0; c < shape[r].length; c++) {
                         if (shape[r][c]) {
@@ -1119,20 +1301,16 @@
                     }
                 }
 
-                // Add base score for placing blocks
                 let blockCount = 0;
                 shape.forEach(row => row.forEach(val => { if (val) blockCount++; }));
                 score += blockCount * 10;
                 
-                // Clear the shelf item used
                 shelf[activeDrag.index] = null;
+                sound.playPlace();
 
-                sound.playPop();
-
-                // Run clearance lines blasting
                 checkClears();
 
-                // If shelf is fully consumed, generate a completely new pack of 3!
+                // If all 3 blocks placed, update round metrics
                 if (shelf.every(p => p === null)) {
                     generateShelf();
                 } else {
@@ -1147,38 +1325,30 @@
             updateScores();
         }
 
-        // Check if a piece pattern fits at given coordinates
         function checkPlacement(r, c, shape) {
             const rows = shape.length;
             const cols = shape[0].length;
-
             if (r < 0 || r + rows > 8 || c < 0 || c + cols > 8) return false;
 
             for (let i = 0; i < rows; i++) {
                 for (let j = 0; j < cols; j++) {
-                    if (shape[i][j] !== 0) {
-                        if (board[r + i][c + j] !== 0) {
-                            return false;
-                        }
+                    if (shape[i][j] !== 0 && board[r + i][c + j] !== 0) {
+                        return false;
                     }
                 }
             }
             return true;
         }
 
-        // Run line blast logic and combos
+        /* Line Clears & High Combos */
         function checkClears() {
             let clearedRows = [];
             let clearedCols = [];
 
-            // Rows check
             for (let r = 0; r < 8; r++) {
-                if (board[r].every(val => val !== 0)) {
-                    clearedRows.push(r);
-                }
+                if (board[r].every(val => val !== 0)) clearedRows.push(r);
             }
 
-            // Columns check
             for (let c = 0; c < 8; c++) {
                 let full = true;
                 for (let r = 0; r < 8; r++) {
@@ -1187,31 +1357,32 @@
                         break;
                     }
                 }
-                if (full) {
-                    clearedCols.push(c);
-                }
+                if (full) clearedCols.push(c);
             }
 
             const totalCleared = clearedRows.length + clearedCols.length;
 
             if (totalCleared > 0) {
-                consecutiveCombos++;
+                clearedInCurrentRound = true;
                 sound.playBlast();
 
-                // Score multi bonus calculation
+                // Multipliers based on current consecutive combos!
+                // Score = (100 * lines + comboMultiplier * 50)
+                const comboMultiplier = Math.max(1, comboCount);
                 const baseReward = totalCleared * 100;
-                const comboBonus = consecutiveCombos > 1 ? consecutiveCombos * 50 : 0;
+                const comboBonus = comboCount > 0 ? (comboCount * 75) : 0;
                 score += baseReward + comboBonus;
 
-                if (consecutiveCombos > 1) {
-                    const comboBadge = document.getElementById('combo-badge');
-                    comboBadge.innerText = `Combo x${consecutiveCombos}! 🎉`;
+                const comboBadge = document.getElementById('combo-badge');
+                if (comboBadge) {
+                    comboBadge.innerText = comboCount > 0 
+                        ? `Combo x${comboCount + 1}! 🔥` 
+                        : `Line Clear! ✨`;
                     comboBadge.classList.remove('show');
-                    void comboBadge.offsetWidth; // Trigger reflow reset animations
+                    void comboBadge.offsetWidth;
                     comboBadge.classList.add('show');
                 }
 
-                // Blast particles spawning directly at cleared positions
                 clearedRows.forEach(r => {
                     for (let c = 0; c < 8; c++) {
                         const themeId = board[r][c];
@@ -1225,7 +1396,7 @@
                 clearedCols.forEach(c => {
                     for (let r = 0; r < 8; r++) {
                         const themeId = board[r][c];
-                        if (themeId !== 0) { // Might be cleaned already by row clearing
+                        if (themeId !== 0) {
                             const cx = boardPadding + c * cellSize + cellSize / 2;
                             const cy = boardPadding + r * cellSize + cellSize / 2;
                             spawnParticles(cx, cy, themeId);
@@ -1233,31 +1404,21 @@
                         }
                     }
                 });
-
-            } else {
-                consecutiveCombos = 0; // Reset combo sequence if no line is cleared
             }
+            updateVsGauge();
         }
 
-        // Particle generator
-        function spawnParticles(x, y, themeId) {
-            const theme = THEMES[themeId] || THEMES[1];
-            for (let i = 0; i < 6; i++) {
-                particles.push(new Particle(x, y, theme.main));
-            }
-        }
-
-        // Updates scoreboard visually and stores highscore
         function updateScores() {
-            scoreEl.innerText = score;
+            safeSetText('current-score', score);
             if (score > highScore) {
                 highScore = score;
                 localStorage.setItem('kawaii_high_score', highScore);
-                highEl.innerText = highScore;
+                safeSetText('high-score', highScore);
             }
+            updateVsGauge();
         }
 
-        // Verifies if there are any playable blocks remaining
+        /* Check Game Over condition */
         function checkGameOver() {
             let playableCount = 0;
             let totalActivePieces = 0;
@@ -1267,7 +1428,6 @@
                 if (!piece) continue;
                 totalActivePieces++;
 
-                // Search for any valid spot anywhere in the board
                 let canFit = false;
                 for (let r = 0; r < 8; r++) {
                     for (let c = 0; c < 8; c++) {
@@ -1278,13 +1438,9 @@
                     }
                     if (canFit) break;
                 }
-
-                if (canFit) {
-                    playableCount++;
-                }
+                if (canFit) playableCount++;
             }
 
-            // Game over occurs if active pieces exist but none fit anywhere
             if (totalActivePieces > 0 && playableCount === 0) {
                 setTimeout(() => {
                     triggerGameOver();
@@ -1294,35 +1450,152 @@
 
         function triggerGameOver() {
             sound.playFanfare();
+            
             const goScore = document.getElementById('gameover-score');
-            goScore.innerText = score;
-
-            if (score >= highScore && score > 0) {
-                goScore.className = "popup-score-num new-high";
-            } else {
-                goScore.className = "popup-score-num";
+            if (goScore) {
+                goScore.innerText = score;
+                if (score >= highScore && score > 0) {
+                    goScore.className = "popup-score-num new-high";
+                } else {
+                    goScore.className = "popup-score-num";
+                }
             }
 
-            overlayGameover.classList.add('active');
+            const resultLabel = document.getElementById('gameover-vs-result');
+            if (resultLabel) {
+                if (score > rivalScore) {
+                    resultLabel.innerText = `YOU BEAT ${activeRival.name.toUpperCase()}! 👑✨`;
+                    resultLabel.style.color = '#4caf50';
+                } else if (score < rivalScore) {
+                    resultLabel.innerText = `${activeRival.name.toUpperCase()} WON THIS MATCH! 💔🥞`;
+                    resultLabel.style.color = '#e53935';
+                } else {
+                    resultLabel.innerText = "IT'S A DRAW! 🧁🌈";
+                    resultLabel.style.color = '#ffb300';
+                }
+            }
+
+            const goOverlay = document.getElementById('gameover-overlay');
+            if (goOverlay) goOverlay.classList.add('active');
         }
 
-        // Completely resets the gameplay session instantly
         function resetGame() {
             score = 0;
-            consecutiveCombos = 0;
-            spawnInitialBoardBlocks();
+            rivalScore = 0;
+            comboCount = 0;
+            clearedInCurrentRound = false;
+            isRivalSleeping = false;
+            board = Array(8).fill(null).map(() => Array(8).fill(0));
             shelf = [null, null, null];
             particles = [];
             
-            overlayGameover.classList.remove('active');
+            safeSetText('rival-score', 0);
+            safeSetText('rival-quote', activeRival.quotes.start);
+            const dot = document.getElementById('rival-dot');
+            if (dot) dot.className = "rival-status-dot";
+
+            const goOverlay = document.getElementById('gameover-overlay');
+            if (goOverlay) goOverlay.classList.remove('active');
+            
             updateScores();
             generateShelf();
+            updateVsGauge();
         }
 
-        // Button events
+        /* Toolbar Mapping Event Listeners */
+        document.getElementById('btn-sound').addEventListener('click', () => {
+            sound.enabled = !sound.enabled;
+            safeSetText('btn-sound', sound.enabled ? '🔊' : '🔇');
+        });
+
+        document.getElementById('btn-rules').addEventListener('click', () => {
+            const el = document.getElementById('help-overlay');
+            if (el) el.classList.add('active');
+        });
+        document.getElementById('btn-close-help').addEventListener('click', () => {
+            const el = document.getElementById('help-overlay');
+            if (el) el.classList.remove('active');
+        });
+
+        document.getElementById('btn-rival').addEventListener('click', () => {
+            const el = document.getElementById('rival-overlay');
+            if (el) el.classList.add('active');
+        });
+        document.getElementById('btn-close-rival').addEventListener('click', () => {
+            const el = document.getElementById('rival-overlay');
+            if (el) el.classList.remove('active');
+        });
+
+        document.getElementById('btn-restart').addEventListener('click', () => {
+            const el = document.getElementById('reset-confirm-overlay');
+            if (el) el.classList.add('active');
+        });
+        document.getElementById('btn-reset-yes').addEventListener('click', () => {
+            resetGame();
+            const el = document.getElementById('reset-confirm-overlay');
+            if (el) el.classList.remove('active');
+        });
+        document.getElementById('btn-reset-no').addEventListener('click', () => {
+            const el = document.getElementById('reset-confirm-overlay');
+            if (el) el.classList.remove('active');
+        });
+
+        document.getElementById('btn-reroll').addEventListener('click', () => {
+            const el = document.getElementById('reroll-confirm-overlay');
+            if (el) el.classList.add('active');
+        });
+        document.getElementById('btn-reroll-yes').addEventListener('click', () => {
+            shelf = [null, null, null];
+            generateShelf();
+            sound.playBlast();
+            const el = document.getElementById('reroll-confirm-overlay');
+            if (el) el.classList.remove('active');
+        });
+        document.getElementById('btn-reroll-no').addEventListener('click', () => {
+            const el = document.getElementById('reroll-confirm-overlay');
+            if (el) el.classList.remove('active');
+        });
+
+        document.getElementById('btn-bomb').addEventListener('click', () => {
+            const el = document.getElementById('bomb-confirm-overlay');
+            if (el) el.classList.add('active');
+        });
+        document.getElementById('btn-bomb-yes').addEventListener('click', () => {
+            let count = 0;
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    if (board[r][c] !== 0) {
+                        const cx = boardPadding + c * cellSize + cellSize / 2;
+                        const cy = boardPadding + r * cellSize + cellSize / 2;
+                        spawnParticles(cx, cy, board[r][c]);
+                        board[r][c] = 0;
+                        count++;
+                    }
+                }
+            }
+            if (count > 0) {
+                score += 500;
+                sound.playBlast();
+                const comboBadge = document.getElementById('combo-badge');
+                if (comboBadge) {
+                    comboBadge.innerText = `O-KATA-DUKE! 💣✨`;
+                    comboBadge.classList.remove('show');
+                    void comboBadge.offsetWidth;
+                    comboBadge.classList.add('show');
+                }
+            }
+            updateScores();
+            const el = document.getElementById('bomb-confirm-overlay');
+            if (el) el.classList.remove('active');
+        });
+        document.getElementById('btn-bomb-no').addEventListener('click', () => {
+            const el = document.getElementById('bomb-confirm-overlay');
+            if (el) el.classList.remove('active');
+        });
+
         document.getElementById('btn-play-again').addEventListener('click', resetGame);
 
-        // Setup Drag Coordinates mapping correctly for touch/mouse
+        // Coordinates Resolving
         function getPointerCoords(e) {
             if (e.touches && e.touches.length > 0) {
                 return { x: e.touches[0].clientX, y: e.touches[0].clientY };
@@ -1330,15 +1603,15 @@
             return { x: e.clientX, y: e.clientY };
         }
 
-        // Assign Touch/Mouse listeners on holding slots
+        // Add Listeners on Shelf Slots
         for (let i = 0; i < 3; i++) {
             const slot = document.getElementById(`slot-${i}`);
-            
+            if (!slot) continue;
+
             const startHandler = (e) => {
                 if (activeDrag) return;
                 const coords = getPointerCoords(e);
                 initDrag(i, coords.x, coords.y);
-                // Call move once immediately
                 handleDragMove(coords.x, coords.y);
             };
 
@@ -1346,19 +1619,18 @@
             slot.addEventListener('touchstart', startHandler, { passive: true });
         }
 
-        // Global Drag moves
+        // Drag Move Window Listeners
         window.addEventListener('mousemove', (e) => {
-            if (!activeDrag) return;
-            handleDragMove(e.clientX, e.clientY);
+            if (activeDrag) handleDragMove(e.clientX, e.clientY);
         });
 
         window.addEventListener('touchmove', (e) => {
-            if (!activeDrag) return;
-            const coords = getPointerCoords(e);
-            handleDragMove(coords.x, coords.y);
+            if (activeDrag) {
+                const coords = getPointerCoords(e);
+                handleDragMove(coords.x, coords.y);
+            }
         }, { passive: false });
 
-        // Global End dragging
         window.addEventListener('mouseup', () => {
             if (activeDrag) endDrag();
         });
@@ -1367,24 +1639,12 @@
             if (activeDrag) endDrag();
         });
 
-        // Initialize setup on multiple window load hooks for complete fail-safe startup
-        function initApp() {
+        // Initialize core game
+        window.addEventListener('DOMContentLoaded', () => {
             resize();
-            spawnInitialBoardBlocks();
+            selectRival('kokona');
             generateShelf();
             gameLoop();
-        }
-
-        // Multi-trigger initializers to prevent script block in sandboxed environments
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initApp);
-        } else {
-            initApp();
-        }
-
-        window.addEventListener('load', () => {
-            // Re-verify dimensions in case of layout shifts
-            resize();
         });
 
         window.addEventListener('resize', resize);
